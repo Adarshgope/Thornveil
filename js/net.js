@@ -17,7 +17,7 @@
 
 const NET = {
   minDelay: 3,        // frames of input delay (more = smoother on bad connections)
-  maxDelay: 12,
+  maxDelay: 24,       // cap (~400 ms): beyond this the game slows down instead
   probes: 6,          // lag measurements before the match starts
   hashEvery: 60,      // compare game fingerprints this often (frames)
   stallWarn: 0.4,     // show "waiting for opponent" after this many seconds without a step
