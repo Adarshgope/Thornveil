@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# reference material: not needed by the game (and the video is large)
+*.mov
+Elegant Insect Knight Character Sheet.png

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thornveil</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #05040a; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; }
+    canvas { display: block; image-rendering: auto; }
+
+    #menu {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at center, rgba(12,9,14,0.55), rgba(5,4,8,0.88));
+      color: #EDE8DF;
+    }
+    #menu.hidden { display: none; }
+    .panel { width: 360px; text-align: center; }
+    .panel h1 { font-weight: normal; font-size: 46px; letter-spacing: 3px; margin: 0 0 2px; }
+    .panel .sub { color: #a99fb0; font-style: italic; font-size: 14px; margin-bottom: 26px; }
+    .panel button, .panel input {
+      font: 16px Georgia, serif; color: #EDE8DF; background: rgba(30,24,30,0.85);
+      border: 1px solid rgba(230,184,76,0.35); padding: 10px 14px; width: 100%;
+      margin: 5px 0; box-sizing: border-box; cursor: pointer;
+    }
+    .panel button:hover:not(:disabled) { border-color: #E6B84C; background: rgba(60,46,30,0.9); }
+    .panel button:disabled { opacity: 0.4; cursor: default; }
+    .panel .row { display: flex; gap: 8px; }
+    .panel .row > * { flex: 1; }
+    .panel input { cursor: text; text-transform: uppercase; letter-spacing: 4px; text-align: center; }
+    .panel .label { color: #8f8597; font-size: 12px; margin: 18px 0 4px; text-transform: uppercase; letter-spacing: 2px; }
+    .panel .arena button.on { border-color: #E6B84C; color: #E6B84C; }
+    #status { min-height: 44px; margin-top: 14px; font-size: 14px; color: #d8cfe0; line-height: 1.5; }
+    #status b { color: #E6B84C; font-size: 22px; letter-spacing: 4px; font-weight: normal; }
+    #status .err { color: #e59a9a; }
+    #status a { color: #c9b68a; word-break: break-all; }
+    .hint { color: #6f6677; font-size: 12px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu">
+    <div class="panel">
+      <h1>Thornveil</h1>
+      <div class="sub">a needle duel</div>
+
+      <button id="btnBot">Duel the bot</button>
+      <button id="btnLocal">Two players · one keyboard</button>
+
+      <div class="label">Online</div>
+      <button id="btnCreate">Create room</button>
+      <div class="row">
+        <input id="code" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false">
+        <button id="btnJoin">Join</button>
+      </div>
+
+      <div class="label">Arena</div>
+      <div class="row arena">
+        <button id="arena0" class="on">Courtyard</button>
+        <button id="arena1">High Sanctum</button>
+      </div>
+
+      <div id="status"></div>
+      <div class="hint">Esc returns to this menu</div>
+    </div>
+  </div>
+
+  <!-- Load order matters: each file uses things defined in the ones above it. -->
+  <script src="js/util.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/tiles.js"></script>
+  <script src="js/rig.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/dummy.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

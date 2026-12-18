@@ -1,0 +1,15 @@
+{
+  "name": "thornveil",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Silksong-inspired 1v1 needle duel. Static game + tiny room server.",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
